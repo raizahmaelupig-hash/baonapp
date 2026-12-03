@@ -1,0 +1,32 @@
+erDiagram
+    ADMINS {
+        int id PK
+        varchar username UK
+        varchar password
+    }
+    PRODUCTS {
+        int id PK
+        varchar name
+        varchar category
+        decimal price
+        int stock
+    }
+    ORDERS {
+        int id PK
+        varchar customer_name
+        timestamp order_date
+        decimal total
+        decimal amount_paid
+        decimal change_amount
+    }
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int product_id FK
+        varchar product_name
+        int quantity
+        decimal unit_price
+        decimal subtotal
+    }
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS o|--o{ ORDER_ITEMS : referenced_by
